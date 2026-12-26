@@ -20,6 +20,13 @@ nav{height:76px;padding:0 14px;justify-content:flex-end;gap:10px}.logo{font-size
 .bio{height:auto;padding:24px 0}.story{width:90%;padding:0;margin:0 auto}.story p{font-size:17px;line-height:1.4;margin:16px 0}.story a{font-size:15px;padding:12px}h2{font-size:8cqw}.scenery{display:none}
 .join{flex-wrap:wrap}.join a{width:50%;font-size:calc(50cqw / 301);clip-path:inset(0 1.8%)}footer{height:54cqw}.mountains{font-size:calc(100cqw / 430);background-position:-390em -1144em}.social{width:100%;right:0;height:16cqw;top:auto;bottom:0;background:#041326}.social:before{content:"Follow the campaign";position:absolute;top:3px;font-size:13px;text-align:center;width:100%}.social a{font-weight:bold;text-align:center;font-size:18px}.social a:before{content:attr(data-icon)}.home{inset:0 18% 39%}
 }
+
+.policy{display:block;padding:16px 0;border-top:1px solid #cdd4df}
+.policy strong{display:block;font-size:1.2rem;line-height:1.25;color:#071e38;margin-bottom:6px}
+a.policy:hover strong,a.policy:focus-visible strong{text-decoration:underline;text-decoration-color:#bf0512;text-underline-offset:4px}
+.policy p{margin:0}.policy p+p{margin-top:10px}
+.policy small{color:#a60413;font-weight:bold;margin:7px 0 0;font-size:.9rem}
+@media(max-width:500px){article{padding:24px 20px}article b{display:block;padding-right:30px}}
 </style></head><body><main>
 <nav><a href="#" class="art logo" aria-label="Jamie Vaughn for Governor, West Virginia"></a><div class=links><a href="#">Home</a><a href="#about">About Jamie</a><a href="#plan">My Plan</a><a href="#issues">Issues ⌄</a><a href="#join">Get Involved ⌄</a><a href="#events">Events</a><a href="#media">Media</a></div><a class=red href="#donate">Donate</a><button id=menu aria-label="Menu" aria-expanded=false>☰</button></nav>
 <section class=hero><div class="art photo" role=img aria-label="Jamie Vaughn in nursing scrubs. A stronger West Virginia. Better healthcare, more jobs, stronger families, grow our communities."></div><div class=actions><a href="#donate" class=red>Donate Today ➜</a><a href="#join" class=outline>Join the Team ➜</a></div></section>
@@ -34,18 +41,25 @@ const issues={
 health:['Rural Healthcare','For a family in a rural county, a medical appointment can mean arranging a ride, missing work and traveling to another town. Access includes the distance to care, the wait for an appointment and the availability of local nurses.','What kind of care do you have to leave your county to find?'],
 jobs:['Jobs & Economy','I worked as a coal miner for six years. A job close to home affects how much time a family spends together and how much of a paycheck goes toward commuting. Small businesses also depend on finding trained workers and dependable local services.','What makes it hard to find work or hire locally?'],
 education:['Education & Workforce','Building a career can start in a high school classroom, a trade program or a nursing lab. Tuition, clinical placements and transportation all affect whether a student can finish training.','What training would help people in your community find work?'],
-tourism:['Tourism & Outdoor Economy','West Virginia’s rivers, forests and trails draw visitors who spend money in nearby towns. The communities that welcome those visitors also maintain roads, manage waste and care for public spaces.','What does your town need to welcome visitors while protecting local places?']}
+tourism:['Tourism & Outdoor Economy','I want to bring new attractions to West Virginia so visitors have more reasons to stay overnight, eat in town and come back in another season.','What would bring visitors to your town year-round?'],
+taxes:['Home & Vehicle Property Taxes','I want to eliminate property taxes on homes appraised at less than $300,000. I also want to eliminate vehicle property taxes.','How do these taxes affect your household budget?'],
+elk:['Elk Restoration & Hunting','I want to bring more elk into West Virginia sooner and speed up the lottery drawing for elk hunting permits.','What would you change about the elk hunting lottery?']}
+const fees='I support a higher lottery entry fee and a separate, higher permit fee for hunters selected in the drawing.'
+const highlights=['taxes','tourism','elk'].map(key=>{
+ const [title,summary]=issues[key]
+ return '<a class="policy" href="#'+key+'"><strong>'+title+'</strong><p>'+summary+'</p><small>'+(key==='elk'?'Hunting fees and feedback':'View issue and share feedback')+'</small></a>'
+}).join('')
 const actions={volunteer:'Volunteer',events:'Attend an Event',support:'Become a Supporter',updates:'Stay Informed'}
 const forms={volunteer:'Volunteer',support:'Become a Supporter',updates:'Campaign Updates',notify:'Event Alerts',press:'Media Inquiry',feedback:'Share Your Perspective'}
 const social=['Facebook','Instagram','X','YouTube','TikTok']
 function tile(id,label,x,y){return '<a class="art" href="#'+id+'" aria-label="'+label+'" style="background-position:-'+x+'em -'+y+'em"></a>'}
-$('.topics').innerHTML=Object.keys(issues).map((k,i)=>tile(k,issues[k][0],[34,326,613,902][i],594)).join('')
+$('.topics').innerHTML=['health','jobs','education','tourism'].map((k,i)=>tile(k,issues[k][0],[34,326,613,902][i],594)).join('')
 $('.join').innerHTML=Object.keys(actions).map((k,i)=>tile(k,actions[k],i*301,1017)).join('')
 $('.social').innerHTML=social.map((s,i)=>'<a href="#social'+i+'" aria-label="'+s+'" data-icon="'+['f','◎','𝕏','▶','♪'][i]+'"></a>').join('')
 const link=(k,s)=>'<a class=row href="#'+k+'">'+s+'</a>', topics=Object.keys(issues).map(k=>link(k,issues[k][0])).join('')
 const pages={
 about:['Meet Jamie Vaughn','<p>I’m Jamie Vaughn, a West Virginia native from Buffalo. I spent six years working as a coal miner. I’m also a registered nurse and a business owner.</p><p>My nursing experience includes neuro intensive care, medical-surgical nursing and behavioral health.</p><p>I also work on NurseOnyx, a training platform where nursing students can practice charting and medication checks in simulated patient scenarios.</p>'+link('plan','Explore Jamie’s priorities')],
-plan:['A Stronger West Virginia','<p>Better healthcare. More jobs. Stronger families. Growing communities.</p><p>Explore the four priorities below and share what each one means where you live.</p>'+topics],
+plan:['My Plan for West Virginia',highlights+link('issues','Explore all six issues')],
 issues:['Issues',topics],join:['Get Involved',Object.entries(actions).map(([k,v])=>link(k,v)).join('')+link('feedback','Share your perspective')],
 events:['Campaign Events','<p>No upcoming events have been announced. Sign up to hear when dates and locations are available.</p>'+link('notify','Get event alerts')],
 media:['Media','<p>Jamie Vaughn is a registered nurse and business owner from Buffalo, West Virginia. He worked as a coal miner for six years.</p><p>For an interview or a comment, include your outlet, topic and deadline in your request.</p>'+link('press','Submit a media inquiry')],
@@ -57,7 +71,16 @@ function closePanel(){history.replaceState(null,'',location.pathname);modal.clos
 $('#close').onclick=closePanel;modal.oncancel=closePanel;modal.onclick=e=>{if(e.target===modal)closePanel()}
 function route(){
 let key=location.hash.slice(1),page=Object.hasOwn(pages,key)?pages[key]:null
-if(Object.hasOwn(issues,key)){let [title,p,q]=issues[key];page=[title,'<p>'+p+'</p><strong>'+q+'</strong>'+link('feedback','Share your perspective')+link('issues','All issues')]}
+if(Object.hasOwn(issues,key)){
+ const [title,p,q]=issues[key]
+ const extra={
+   elk:'<p>'+fees+'</p>',
+   taxes:'<p>The home cutoff is based on the appraised value. A home appraised at $299,000 would qualify. A home appraised at $300,000 would fall outside the proposal.</p>'
+ }
+ const related={jobs:'taxes',tourism:'elk',elk:'tourism'}
+ const next=related[key]
+ page=[title,'<p>'+p+'</p>'+(extra[key]||'')+'<strong>'+q+'</strong>'+link('feedback','Share your perspective')+(next?link(next,issues[next][0]):'')+link('plan','My Plan')+link('issues','All issues')]
+}
 if(/^social[0-4]$/.test(key))page=[social[key.slice(-1)],'<p>The official campaign profile will be linked here when available.</p>'+link('updates','Get updates by email')]
 if(Object.hasOwn(forms,key)){
 let brief=['notify','updates'].includes(key), detail=['press','feedback'].includes(key)
