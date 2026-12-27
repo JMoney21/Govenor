@@ -27,6 +27,18 @@ a.policy:hover strong,a.policy:focus-visible strong{text-decoration:underline;te
 .policy p{margin:0}.policy p+p{margin-top:10px}
 .policy small{color:#a60413;font-weight:bold;margin:7px 0 0;font-size:.9rem}
 @media(max-width:500px){article{padding:24px 20px}article b{display:block;padding-right:30px}}
+dialog:has(table){width:min(94vw,730px)}
+article h2{font-size:1.25rem;line-height:1.2;margin:1.5em 0 .4em;color:#0b2949}
+article p{margin:.65em 0 1em}
+article p a,td a{color:#913017;text-decoration:underline;font-weight:bold}
+table{border-collapse:collapse;width:100%;font-size:.96rem;text-align:left;margin:1.3rem 0;line-height:1.4;overflow-wrap:anywhere}
+caption{text-align:left;font-weight:bold;font-size:1.1rem;margin-bottom:.55rem}
+td,th{padding:.75rem;vertical-align:top;border-bottom:1px solid #d3ddea}
+thead{color:white;background:#092542;border-top:3px solid #e6af53}
+tbody tr:nth-child(even){background:#f0f5fa}
+tbody th{width:34%}
+tbody th a{color:#932019;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:520px){dialog article{padding:20px 15px}td,th{padding:9px 6px}table{font-size:.89rem}article b{display:block;margin-right:38px}}
 </style></head><body><main>
 <nav><a href="#" class="art logo" aria-label="Jamie Vaughn for Governor, West Virginia"></a><div class=links><a href="#">Home</a><a href="#about">About Jamie</a><a href="#plan">My Plan</a><a href="#issues">Issues ⌄</a><a href="#join">Get Involved ⌄</a><a href="#events">Events</a><a href="#media">Media</a></div><a class=red href="#donate">Donate</a><button id=menu aria-label="Menu" aria-expanded=false>☰</button></nav>
 <section class=hero><div class="art photo" role=img aria-label="Jamie Vaughn in nursing scrubs. A stronger West Virginia. Better healthcare, more jobs, stronger families, grow our communities."></div><div class=actions><a href="#donate" class=red>Donate Today ➜</a><a href="#join" class=outline>Join the Team ➜</a></div></section>
@@ -42,13 +54,79 @@ health:['Rural Healthcare','For a family in a rural county, a medical appointmen
 jobs:['Jobs & Economy','I worked as a coal miner for six years. A job close to home affects how much time a family spends together and how much of a paycheck goes toward commuting. Small businesses also depend on finding trained workers and dependable local services.','What makes it hard to find work or hire locally?'],
 education:['Education & Workforce','Building a career can start in a high school classroom, a trade program or a nursing lab. Tuition, clinical placements and transportation all affect whether a student can finish training.','What training would help people in your community find work?'],
 tourism:['Tourism & Outdoor Economy','I want to bring new attractions to West Virginia so visitors have more reasons to stay overnight, eat in town and come back in another season.','What would bring visitors to your town year-round?'],
-taxes:['Home & Vehicle Property Taxes','I want to eliminate property taxes on homes appraised at less than $300,000. I also want to eliminate vehicle property taxes.','How do these taxes affect your household budget?'],
+taxes:['Ending Property Taxes','My ultimate goal is to eliminate all property taxes in West Virginia. I’d start by ending property taxes on vehicles and on homes appraised at less than $300,000.','How do these taxes affect your household budget?'],
+honors:['Honoring West Virginia’s Miners & Nurses','I spent six years working as a coal miner, and I’m a registered nurse. I want West Virginia to honor the people I’ve worked alongside and the families who make those long shifts possible.','What should we recognize in an outstanding miner or nurse? Please leave out names and private details.'],
 elk:['Elk Restoration & Hunting','I want to bring more elk into West Virginia sooner and speed up the lottery drawing for elk hunting permits.','What would you change about the elk hunting lottery?']}
 const fees='I support a higher lottery entry fee and a separate, higher permit fee for hunters selected in the drawing.'
-const highlights=['taxes','tourism','elk'].map(key=>{
- const [title,summary]=issues[key]
- return '<a class="policy" href="#'+key+'"><strong>'+title+'</strong><p>'+summary+'</p><small>'+(key==='elk'?'Hunting fees and feedback':'View issue and share feedback')+'</small></a>'
-}).join('')
+function table(caption,heads,rows){
+ return '<table><caption>'+caption+'</caption><thead><tr>'+heads.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(([label,...cells])=>'<tr><th scope="row">'+label+'</th>'+cells.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+}
+const details={
+taxes:`<h2>Where I’d start and where I want to finish</h2><p>The $300,000 cutoff is a starting point. My goal is for every property owner in West Virginia to see the day when there’s no property tax bill to pay.</p>`+
+table('The path to ending property taxes',['Stage','What would change'],[
+['First step','Eliminate vehicle property taxes and home property taxes below the $300,000 appraisal cutoff.'],
+['Next steps','Extend relief to homes above the initial limit and other taxable property as reliable replacement funding becomes available.'],
+['Final goal','End property taxes statewide across all property types and values.']])+
+`<h2>What would change on your first bill?</h2>
+<p>Under my proposal, the county’s appraisal would determine whether a home qualifies. What you paid for the house and what you still owe on the mortgage wouldn’t decide it. If the appraisal came in at $299,999, the entire home property tax would go away.</p>`+
+table('How the proposed cutoff works',['Appraised value','Home property tax under my plan'],[
+['$150,000','Eliminated'],['$250,000','Eliminated'],['$299,999','Eliminated'],['$300,000','No reduction in the first step'],['$325,000','No reduction in the first step']])+
+`<p>That one-dollar difference at the cutoff matters. I’d ask counties to show how many families could cross the line at their next appraisal and explain how homeowners could challenge an error before bills go out.</p>
+<h2>Vehicle taxes</h2><p>West Virginia offers a <a href="https://tax.wv.gov/Individuals/Pages/IncomeTaxCreditsForPropertyTaxesPaid.aspx">refundable credit</a> for eligible vehicle taxes paid on time. My goal is to remove the property tax from the bill itself. For a family that already gets the full credit, the difference is keeping that money up front. A $400 bill followed by a $400 credit would become no bill and no credit.</p>
+<h2>Protecting local services</h2><p>Before asking lawmakers to vote, I’d request a county-by-county estimate of lost revenue, the cost of replacing it for schools and local services, and how much the state would save on existing credits. I’d want a recurring source of revenue in place for each step so counties can plan beyond a single budget year. The timeline, replacement funding source and any required constitutional changes still need to be worked out.</p>`,
+elk:`<h2>Getting to a drawing sooner</h2><p>I’d ask the Division of Natural Resources to identify what’s holding up the next herd expansion, from finding source herds to checking habitat and animal health. I want the state to prepare the drawing rules while that work is underway so hunters aren’t waiting on paperwork once the herd can support a hunt.</p>`+
+table('Steps toward a limited hunt',['Stage','What hunters should be able to see'],[
+['Restoration','Herd estimates, calf survival and where additional elk could be released.'],['Decision','A public recommendation from wildlife biologists on whether a hunt is sustainable and how many permits the herd can support.'],['Drawing','Application dates, odds by permit type, a results date and a deadline to claim a permit before an alternate is drawn.']])+
+`<p>${fees} Here’s one fee schedule for discussion. These figures are examples for a future hunt. No dates or permit numbers are promised.</p>`+
+table('Illustrative fees in dollars',['Charge','WV resident','Nonresident'],[['Lottery entry','$100','$250'],['Bull permit if drawn','$1,000','$5,000'],['Cow permit if drawn','$500','$3,000']])+
+`<p>A West Virginia hunter who entered once and drew a bull permit would pay $1,100 total. An unsuccessful applicant would pay only the $100 entry fee. I’d want hunters to weigh in on affordability before setting prices.</p><p>I’d propose using proceeds for habitat, herd monitoring and access. An annual report should show receipts, operating costs and what work the remaining money paid for.</p>`,
+tourism:`<h2>Give families a reason to stay a second night</h2><p>Imagine taking an elk tour on Saturday morning, eating downtown, then catching a show in a restored theater before heading back to a local cabin. On Sunday, a short rail excursion could bring that same family to another town for lunch.</p>`+
+table('Attractions worth exploring',['Local asset','What a town could build around it'],[
+['Coal heritage','A miner-led history tour with oral histories, equipment demonstrations and a stop at a locally owned restaurant.'],
+['Mountain trails','A shuttle linking trailheads with downtown lodging, gear rentals and evening events.'],
+['Wildlife','Guided photography weekends with local outfitters, viewing areas and wildlife education.'],
+['Vacant buildings','An indoor climbing center or year-round market where families can spend a rainy afternoon.']])+
+`<h2>How I’d choose projects</h2><p>I’d invite towns and local operators to submit a business plan showing who owns the site, who pays for upkeep and what happens in the slow months. Before committing state dollars, I’d compare the public cost with expected overnight stays and year-round jobs. After opening, I’d publish actual results alongside those estimates.</p>`,
+health:`<h2>Bring routine follow-up closer to home</h2><p>As a nurse, I want to know what happens after someone leaves the hospital. If their follow-up is two counties away and their only ride works weekdays, handing them an appointment slip leaves a problem unsolved.</p>
+<p>I’d start by asking rural clinics, hospitals and county health departments which appointments routinely send patients out of town. Then I’d work with local providers to test the option that fits each gap.</p>`+
+table('Matching care to local needs',['Barrier','Approach to test'],[
+['Long drives','Arrange regular visiting specialist days at an existing local clinic.'],
+['No reliable ride','Coordinate appointment blocks with community transportation schedules.'],
+['Poor internet','Offer a private room and connection at a local health facility for appropriate video visits.'],
+['Staff vacancies','Pair nursing students with local preceptors and offer interviews before graduation.']])+
+`<p>After six months, I’d compare appointment wait times, missed visits and miles traveled with the starting numbers. I’d also ask nurses whether the new schedule left enough staff for the rest of the clinic.</p>`,
+jobs:`<h2>Start with jobs people can actually take</h2><p>When a company asks for state support, I want families to know what the jobs pay, when hiring starts and whether the work lasts beyond construction. I’d ask for those answers in writing and put them where anyone can read them.</p>`+
+table('What I’d put in a public jobs report',['Question','What to publish'],[
+['What was promised?','Permanent jobs, construction jobs, starting pay, benefits and hiring dates listed separately.'],
+['What did it cost?','State incentives paid out and the public cost per permanent job filled.'],
+['What lasted?','Positions still filled after a year, with an explanation for missed targets.']])+
+`<h2>Make room for existing businesses</h2><p>A machine shop with three open positions deserves a seat at the table. I’d bring small employers together to share training costs for skills they all need, such as welding and industrial maintenance. A local college could build one evening class around several shops’ openings and line up interviews before the class ends.</p>`,
+education:`<h2>Make it possible to finish training</h2><p>A nursing program can have room in the classroom and still turn students away because it lacks clinical placements. A welding student can afford tuition and still come up short on tools. I’d ask schools to identify where students get stuck before spending money on more seats.</p>`+
+table('From training to a first paycheck',['Career path','What I’d bring partners together to do'],[
+['Nursing','Match available clinical shifts with students and trained preceptors before the semester starts.'],
+['Skilled trades','Set up tool libraries and connect high school seniors with paid apprenticeships.'],
+['Working adults','Coordinate evening labs and weekend courses with major local shift changes.']])+
+`<h2>Show students the full cost</h2><p>I’d ask participating programs to publish tuition, equipment, exam fees, travel requirements and likely unpaid hours in one place. Students should also be able to see how many people finished the last class and how many found work in their field within six months.</p>`,
+honors:`<h2>Annual Coal Miners’ Appreciation Dinner</h2><p>Every year, I’d welcome working and retired miners and their families to the Governor’s Mansion. I’d reserve seats across coal-producing communities, rotate invitations and give families enough notice to arrange shift coverage. The evening would include a remembrance for miners we’ve lost and time for families to tell their stories.</p>
+<h2>Governor’s Nursing Excellence Awards</h2><p>I’d invite patients, families and coworkers to recognize nurses across West Virginia, including those working nights, in long-term care, in schools and in rural communities. A nomination could describe a nurse who caught a change in a patient’s condition or helped a new graduate through a difficult first shift. Patient names and medical records should stay out of nominations.</p>
+<h2>Top Coal Miner Award</h2><p>I’d present this award at the dinner to a miner whose crew can point to a specific act of leadership. A miner who speaks up about a hazard, teaches a new hand how to work safely or helps a crew through an emergency deserves that spotlight.</p>`+
+table('How recognition could work',['Step','Proposed process'],[
+['Nominations','Accept short accounts online and by mail from across the state. A supervisor’s endorsement would be optional.'],
+['Selection','Ask miners and nurses to review nominations in their own fields and step aside when they know a nominee personally.'],
+['Recognition','With permission, share each honoree’s story and hometown so coworkers on other shifts can celebrate too.'],
+['Accountability','Publish selection criteria and an event budget before the first dinner, then report actual costs.']])+
+`<p>These programs are proposals. Nominations and dinner reservations haven’t opened.</p>`
+}
+
+const highlights='<p>Select a proposal to read how it could work and share your perspective.</p>'+table('My priorities for West Virginia',['Plan','What I’m proposing'],[
+['taxes','End all property taxes, starting with vehicles and homes appraised below $300,000.'],
+['honors','Host a miners’ dinner at the Governor’s Mansion and recognize outstanding nurses and miners.'],
+['health','Bring follow-up care closer to home and address local staffing gaps.'],
+['jobs','Show what publicly supported jobs pay and how long they last.'],
+['education','Expand clinical placements and paid apprenticeships.'],
+['tourism','Build weekend trips around local businesses and attractions.'],
+['elk','Accelerate restoration and prepare a limited drawing when the herd can sustain it.']
+].map(([key,summary])=>['<a href="#'+key+'">'+issues[key][0]+'</a>',summary]))
 const actions={volunteer:'Volunteer',events:'Attend an Event',support:'Become a Supporter',updates:'Stay Informed'}
 const forms={volunteer:'Volunteer',support:'Become a Supporter',updates:'Campaign Updates',notify:'Event Alerts',press:'Media Inquiry',feedback:'Share Your Perspective'}
 const social=['Facebook','Instagram','X','YouTube','TikTok']
@@ -59,7 +137,7 @@ $('.social').innerHTML=social.map((s,i)=>'<a href="#social'+i+'" aria-label="'+s
 const link=(k,s)=>'<a class=row href="#'+k+'">'+s+'</a>', topics=Object.keys(issues).map(k=>link(k,issues[k][0])).join('')
 const pages={
 about:['Meet Jamie Vaughn','<p>I’m Jamie Vaughn, a West Virginia native from Buffalo. I spent six years working as a coal miner. I’m also a registered nurse and a business owner.</p><p>My nursing experience includes neuro intensive care, medical-surgical nursing and behavioral health.</p><p>I also work on NurseOnyx, a training platform where nursing students can practice charting and medication checks in simulated patient scenarios.</p>'+link('plan','Explore Jamie’s priorities')],
-plan:['My Plan for West Virginia',highlights+link('issues','Explore all six issues')],
+plan:['My Plan for West Virginia',highlights+link('feedback','Share your perspective')],
 issues:['Issues',topics],join:['Get Involved',Object.entries(actions).map(([k,v])=>link(k,v)).join('')+link('feedback','Share your perspective')],
 events:['Campaign Events','<p>No upcoming events have been announced. Sign up to hear when dates and locations are available.</p>'+link('notify','Get event alerts')],
 media:['Media','<p>Jamie Vaughn is a registered nurse and business owner from Buffalo, West Virginia. He worked as a coal miner for six years.</p><p>For an interview or a comment, include your outlet, topic and deadline in your request.</p>'+link('press','Submit a media inquiry')],
@@ -73,13 +151,9 @@ function route(){
 let key=location.hash.slice(1),page=Object.hasOwn(pages,key)?pages[key]:null
 if(Object.hasOwn(issues,key)){
  const [title,p,q]=issues[key]
- const extra={
-   elk:'<p>'+fees+'</p>',
-   taxes:'<p>The home cutoff is based on the appraised value. A home appraised at $299,000 would qualify. A home appraised at $300,000 would fall outside the proposal.</p>'
- }
- const related={jobs:'taxes',tourism:'elk',elk:'tourism'}
+ const related={jobs:'honors',health:'honors',honors:'jobs',tourism:'elk',elk:'tourism'}
  const next=related[key]
- page=[title,'<p>'+p+'</p>'+(extra[key]||'')+'<strong>'+q+'</strong>'+link('feedback','Share your perspective')+(next?link(next,issues[next][0]):'')+link('plan','My Plan')+link('issues','All issues')]
+ page=[title,'<p>'+p+'</p>'+details[key]+'<strong>'+q+'</strong>'+link('feedback','Share your perspective')+(next?link(next,issues[next][0]):'')+link('plan','My Plan')+link('issues','All issues')]
 }
 if(/^social[0-4]$/.test(key))page=[social[key.slice(-1)],'<p>The official campaign profile will be linked here when available.</p>'+link('updates','Get updates by email')]
 if(Object.hasOwn(forms,key)){
