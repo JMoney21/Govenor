@@ -39,8 +39,16 @@ tbody tr:nth-child(even){background:#f0f5fa}
 tbody th{width:34%}
 tbody th a{color:#932019;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:520px){dialog article{padding:20px 15px}td,th{padding:9px 6px}table{font-size:.89rem}article b{display:block;margin-right:38px}}
+
+.links a[href="#careers"]{color:#ffc741}
+.back{font-weight:700;color:#a60413;text-decoration:underline}
+.application input,.application textarea{font-weight:400;font-size:1rem}
+.application button{min-height:46px}
+.application small{font-size:.9rem;color:#445368}
+dialog:has(.application){width:min(94vw,640px)}
+@media(max-width:760px){nav.open .links{max-height:calc(100dvh - 76px);overflow:auto}}
 </style></head><body><main>
-<nav><a href="#" class="art logo" aria-label="Jamie Vaughn for Governor, West Virginia"></a><div class=links><a href="#">Home</a><a href="#about">About Jamie</a><a href="#plan">My Plan</a><a href="#issues">Issues ⌄</a><a href="#join">Get Involved ⌄</a><a href="#events">Events</a><a href="#media">Media</a></div><a class=red href="#donate">Donate</a><button id=menu aria-label="Menu" aria-expanded=false>☰</button></nav>
+<nav><a href="#" class="art logo" aria-label="Jamie Vaughn for Governor, West Virginia"></a><div class=links><a href="#">Home</a><a href="#about">About Jamie</a><a href="#plan">My Plan</a><a href="#issues">Issues ⌄</a><a href="#join">Get Involved ⌄</a><a href="#careers">Campaign Jobs</a><a href="#events">Events</a><a href="#media">Media</a></div><a class=red href="#donate">Donate</a><button id=menu aria-label="Menu" aria-expanded=false>☰</button></nav>
 <section class=hero><div class="art photo" role=img aria-label="Jamie Vaughn in nursing scrubs. A stronger West Virginia. Better healthcare, more jobs, stronger families, grow our communities."></div><div class=actions><a href="#donate" class=red>Donate Today ➜</a><a href="#join" class=outline>Join the Team ➜</a></div></section>
 <section class=topics aria-label="Issues"></section>
 <section class=bio><div class="art scenery"></div><div class=story><h2><small>MEET</small> JAMIE VAUGHN</h2><p>A West Virginia native, registered nurse and business owner, Jamie also spent six years working as a coal miner.</p><a href="#about" class=red>Read My Story ➜</a></div></section>
@@ -135,10 +143,41 @@ $('.topics').innerHTML=['health','jobs','education','tourism'].map((k,i)=>tile(k
 $('.join').innerHTML=Object.keys(actions).map((k,i)=>tile(k,actions[k],i*301,1017)).join('')
 $('.social').innerHTML=social.map((s,i)=>'<a href="#social'+i+'" aria-label="'+s+'" data-icon="'+['f','◎','𝕏','▶','♪'][i]+'"></a>').join('')
 const link=(k,s)=>'<a class=row href="#'+k+'">'+s+'</a>', topics=Object.keys(issues).map(k=>link(k,issues[k][0])).join('')
+const roles={
+ manager:['Campaign Manager','Run daily operations, manage the budget and keep team leads on schedule.','Describe a team you led, its budget and how you handled a missed deadline.'],
+ treasurer:['Campaign Treasurer','Track contributions and spending, reconcile accounts and prepare campaign finance reports.','Tell us about your bookkeeping, reporting or compliance experience.'],
+ finance:['Fundraising Director','Plan fundraising events, manage donor follow-up and work with the treasurer to keep records accurate.','Describe a fundraising goal you worked toward and the results.'],
+ field:['Field Director','Coordinate county teams, train organizers and track field activity across West Virginia.','Describe a project you organized across several communities.'],
+ county:['County Coordinator','Organize local meetings, coordinate volunteers and keep the field director informed about your county.','Tell us which county you could cover and about a local project you helped organize.'],
+ volunteers:['Volunteer Coordinator','Welcome new volunteers, match people with tasks and organize shifts and training.','How have you kept a team of volunteers involved and on schedule?'],
+ press:['Communications Director','Handle press requests, draft statements and prepare Jamie for interviews.','Describe your writing or media experience and how you check facts on a deadline.'],
+ digital:['Digital & Social Media Manager','Manage campaign channels, edit photos and videos and maintain a publishing calendar.','Tell us about an account you managed or a piece of content you produced.'],
+ events:['Scheduling & Events Coordinator','Manage Jamie’s calendar, coordinate travel and venues and run event logistics.','Describe an event you organized and how you handled a last-minute change.']
+}
+const openings=Object.entries(roles).map(([id,[title,summary]])=>'<a class="policy" href="#apply-'+id+'"><strong>'+title+'</strong><p>'+summary+'</p><small>View application</small></a>').join('')
+function application(id){
+ const [role,summary,prompt]=roles[id]
+ return [role,`<a class="back" href="#careers">All campaign jobs</a>
+ <p>${summary}</p>
+ <form class="application" method="post" action="/signup">
+ <input type="hidden" name="role" value="${id}">
+ <label>Full name<input required name="name" maxlength="90" autocomplete="name"></label>
+ <label>Email<input required type="email" name="email" maxlength="200" autocomplete="email"></label>
+ <label>Phone (optional)<input type="tel" name="phone" maxlength="30" autocomplete="tel"></label>
+ <label>City or county and state<input name="area" required maxlength="100"></label>
+ <label>When can you start, and what hours are you available?<input required name="availability" maxlength="200"></label>
+ <label>${prompt}<textarea required rows="5" name="experience" maxlength="3000"></textarea></label>
+ <label>Résumé or portfolio link (optional)<input name="portfolio" type="url" pattern="https://.+" placeholder="https://" maxlength="500"></label>
+ <small>The campaign will store your application for hiring review. Leave out sensitive information such as Social Security numbers, bank details and identification documents.</small>
+ <label><input type="checkbox" required name="consent"> I agree to be contacted about my application.</label>
+ <button class="red" type="submit">Submit application</button><p id="status" role="status"></p>
+ </form>`]
+}
 const pages={
+careers:['Campaign Jobs','<p>Apply to work on Jamie Vaughn’s campaign for governor of West Virginia. Select a role below to apply. Pay, hours and start dates have not been set.</p>'+openings+link('volunteer','Prefer to volunteer? Sign up here')],
 about:['Meet Jamie Vaughn','<p>I’m Jamie Vaughn, a West Virginia native from Buffalo. I spent six years working as a coal miner. I’m also a registered nurse and a business owner.</p><p>My nursing experience includes neuro intensive care, medical-surgical nursing and behavioral health.</p><p>I also work on NurseOnyx, a training platform where nursing students can practice charting and medication checks in simulated patient scenarios.</p>'+link('plan','Explore Jamie’s priorities')],
 plan:['My Plan for West Virginia',highlights+link('feedback','Share your perspective')],
-issues:['Issues',topics],join:['Get Involved',Object.entries(actions).map(([k,v])=>link(k,v)).join('')+link('feedback','Share your perspective')],
+issues:['Issues',topics],join:['Get Involved',link('careers','Campaign Jobs · View roles and apply')+Object.entries(actions).map(([k,v])=>link(k,v)).join('')+link('feedback','Share your perspective')],
 events:['Campaign Events','<p>No upcoming events have been announced. Sign up to hear when dates and locations are available.</p>'+link('notify','Get event alerts')],
 media:['Media','<p>Jamie Vaughn is a registered nurse and business owner from Buffalo, West Virginia. He worked as a coal miner for six years.</p><p>For an interview or a comment, include your outlet, topic and deadline in your request.</p>'+link('press','Submit a media inquiry')],
 donate:['Donate','<p>Online contributions are not open yet. No payment information is being collected.</p>'+link('updates','Sign up for campaign updates')]}
@@ -159,12 +198,20 @@ if(/^social[0-4]$/.test(key))page=[social[key.slice(-1)],'<p>The official campai
 if(Object.hasOwn(forms,key)){
 let brief=['notify','updates'].includes(key), detail=['press','feedback'].includes(key)
 page=[forms[key],'<form>'+(brief?'':'<label>Name<input name=name autocomplete=name required maxlength=90></label>')+'<label>Email<input name=email autocomplete=email type=email required maxlength=200></label>'+(brief?'':'<label>'+(detail?'Message':'County and how you’d like to help (optional)')+'<textarea rows=3 name=message maxlength=1500 '+(detail?'required':'')+'></textarea></label>')+'<small>Please leave out sensitive information. Your submission will be stored for campaign follow-up.</small><label><input type=checkbox required name=consent> I agree to receive '+(brief?'these emails':'a response about this request')+'.</label><button class=red>Submit</button><p id=status role=status></p></form>']}
+const applying=key.startsWith('apply-')&&Object.hasOwn(roles,key.slice(6))
+if(applying)page=application(key.slice(6))
 if(!page){modal.close();return}
 panel.innerHTML='<b>Jamie Vaughn for Governor</b><h1>'+page[0]+'</h1>'+page[1]
 if(!modal.open)modal.showModal();modal.scrollTop=0;$('#close').focus()
 if($('form'))$('form').onsubmit=async e=>{
 e.preventDefault();let f=e.target,b=f.querySelector('button');b.disabled=true;b.textContent='Sending…'
-try{let r=await fetch('/signup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:key,...Object.fromEntries(new FormData(f))})});if(!r.ok)throw Error();f.innerHTML='<h3 role=status>Thank you. Your submission has been received.</h3>'+link('','Return home')}
+try{let r=await fetch('/signup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:applying?'application':key,...Object.fromEntries(new FormData(f))})});if(!r.ok||!(await r.json()).ok)throw Error()
+if(applying){
+ f.innerHTML='<h3 role="status">Application received</h3><p>Thank you for applying for the '+roles[key.slice(6)][0]+' position.</p>'+link('careers','All campaign jobs')+link('','Return home')
+ modal.scrollTop=0
+ return
+}
+f.innerHTML='<h3 role=status>Thank you. Your submission has been received.</h3>'+link('','Return home')}
 catch{b.disabled=false;b.textContent='Try again';f.querySelector('#status').textContent='Submission failed. Check your details and try again.'}}
 }
 onhashchange=route;route()
